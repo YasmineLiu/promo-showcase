@@ -436,6 +436,12 @@ button:hover>.mini img{transform:scale(1.028)}
 #studio .reviewActions{margin-top:20px}
 #studio .scriptDiff summary{font-size:14px}
 @media(max-width:740px){.menu{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.versions{grid-template-columns:1fr;gap:14px}#studio .review6 h3{margin-bottom:7px}#studio .review6 p{font-size:15px}#studio .stepBar span{display:block;font-size:12px}.scriptDiff h3 small{display:inline-block}#studio .review6{display:block}}
+</style><style>
+#studio .sound6{display:inline-flex;gap:13px;align-items:center;color:var(--muted);white-space:nowrap;font-size:13px}
+#studio .soundChoice{line-height:1.7;font-size:14px}
+#studio .soundChoice[aria-pressed=true]{color:var(--link);text-decoration:underline;text-underline-offset:5px}
+#studio .soundChoice:hover{color:var(--link)}
+@media(max-width:560px){#studio .sound6{margin-left:auto;gap:10px}#studio .dual input{min-width:90px}#studio .dual{row-gap:10px}}
 </style></head>
 <body>
 <div class="app">
@@ -459,7 +465,7 @@ button:hover>.mini img{transform:scale(1.028)}
     <div class="wrap lead">
       <div class="leadcopy">
         <h1>把故事拍成短片</h1>
-        <p>给出一句创意，AI 编剧写故事，AI 导演设计镜头。<br class="desktop-break">你也可以带着剧本开始，逐镜看拍法，选中一镜重拍。</p>
+        <p>给出一句创意，AI 编剧写故事，AI 导演设计镜头。<br class="desktop-break">看八部短片的分镜，了解为什么重拍、怎样接回原片。</p>
         <div class="ctas">
           <button class="watch" data-open="watch" data-film="b" data-play="1"><span aria-hidden="true">▶</span>播放《沙地有墒》</button>
           <button data-open="arch" data-section="process">看创作流程 <span aria-hidden="true">→</span></button>
@@ -1084,23 +1090,37 @@ function editPreview(p){
  return `<section class="scriptDiff"><h3>分镜编辑预览 <small>第 18 镜　·　原文节选</small></h3><div class="versions">${['原分镜','修改后的分镜'].map((title,j)=>`<section><strong>${title}</strong>${parts.map(row=>`<p><span>${row[0]}</span>${txt(row[j+1])}</p>`).join('')}</section>`).join('')}</div>
  <details><summary>阅读这一镜的完整分镜</summary><div class="versions">${[shot.prior,shot.md].map((x,i)=>`<section><strong>${i?'修改后':'修改前'}</strong><pre>${txt(x)}</pre></section>`).join('')}</div></details></section>`;
 }
+let pairMuted=false;
 function replacePage(){
  sub=0;
  const f=film,p=active(),[title,problem,reason,why,what]=stories[f.k],featured=true;
  $('#studioBody').innerHTML=`<section class="swap6">
  <div class="stepBar"><span>第 ${pad(ix+1)} 段　·　第 ${trackName(p)} 镜　·　${clock(p.start)} – ${clock(p.end)}</span>${link('watch',f.k,'查看对应分镜 ↗',`data-at="${p.start}"`)}</div>
  <div class="swapHead"><div><h2>${title}</h2><p>${problem}</p></div></div>
- <div class="pair6">${['old','new'].map((side,i)=>`<section><div class="cap6"><b>${i?'B　修改后 · '+f.method:'A　修改前'}</b><span id="len${i?'B':'A'}"></span></div><video id="${side}6" preload="auto" muted playsinline src="${asset(f.k+(i?'':'-before')+'.mp4')}" poster="${asset(f.k+side+'.jpg')}"></video></section>`).join('')}</div>
- <div class="transport6 dual">${bt('pair','▶　播放对照','primary6')}<input id="pairBar" type="range" aria-label="对照进度" min="0" max="1000" step="1" value="0"><span id="readPair" class="mono">00:00.00</span>${bt('reset','从头看','go')}${'fg'.includes(f.k)?bt('soundA','听 A','go','aria-pressed="false"')+bt('soundB','听 B','go','aria-pressed="false"'):'<small>静音对照</small>'}</div>
+ <div class="pair6">${['old','new'].map((side,i)=>`<section><div class="cap6"><b>${i?'B　修改后 · '+f.method:'A　修改前'}</b><span id="len${i?'B':'A'}"></span></div><video id="${side}6" preload="auto" ${i?'':'muted'} playsinline src="${asset(f.k+(i?'':'-before')+'.mp4')}" poster="${asset(f.k+side+'.jpg')}"></video></section>`).join('')}</div>
+ <div class="transport6 dual">${bt('pair','▶　播放对照','primary6')}<input id="pairBar" type="range" aria-label="对照进度" min="0" max="1000" step="1" value="0"><span id="readPair" class="mono">00:00.00</span>${bt('reset','从头看','go')}<span class="sound6" role="group" aria-label="对照声音">${featured&&'fg'.includes(f.k)?bt('soundA','听 A','soundChoice','aria-pressed="false"')+bt('soundB','听 B','soundChoice','aria-pressed="true"'):`<span>${featured?'B 版原声':'成片原声'}</span>`}${bt('pairMute','静音','soundChoice','aria-pressed="false"')}</span></div>
  <div class="review6"><h3>${reason}</h3><div><p>${why}</p><p class="keep">${what}</p></div></div>
  ${f.k==='n'?editPreview(p):''}
  <div class="reviewActions">${link('watch',f.k,'在成片中看 →',`data-at="${Math.max(0,p.start-2)}" data-play="1"`,'primary6')}${f.recut?bt('recut','另看重拍 · '+f.recut+' ↗','go'):''}${f.k==='n'?link('swap','b','再看只改剪辑的例子 ↗'):link('swap','n','看《看人》的分镜编辑预览 ↗')}</div></section>`;
  const a=$('#old6'),b=$('#new6'),baseA=0,baseB=p.start,bar=$('#pairBar'),read=$('#readPair');
+ let channel=featured?'B':'A';
+ function mixPair(action){
+  if(action==='pairMute')pairMuted=!pairMuted;
+  if(action==='soundA'||action==='soundB'){channel=action.slice(-1);pairMuted=false}
+  a.muted=true;if(b)b.muted=true;
+  if(!pairMuted)(channel==='A'?a:b).muted=false;
+  for(const option of ['A','B'])$('[data-fx=sound'+option+']')?.setAttribute('aria-pressed',String(!pairMuted&&option===channel));
+  const mute=$('[data-fx=pairMute]');
+  mute.setAttribute('aria-pressed',String(pairMuted));
+  mute.textContent=pairMuted?'开启声音':'静音';
+  if(playing){for(const v of [a,b])if(v?.paused&&!v.ended)v.play().catch(()=>{})}
+ }
  function lengthA(){return featured&&Number.isFinite(a.duration)?a.duration:p.end-p.start}
  function lengthB(){return p.end-p.start}
  const length=()=>Math.max(lengthA(),lengthB())||lengthB();
  const hit=featured?({f:15.6,g:20.6,a:6.85,b:1.3,n:1.3,d:2.9,i:3.55,c:1.6}[f.k]):0;
- let playing=false,last=0,start=0,revision=0;
+ let playing=false,revision=0;
+ mixPair();
  function tick(t,force=false){
   sub=Math.max(0,Math.min(t,length()));
   for(const [v,off,len] of [[a,baseA,lengthA()],[b,baseB,lengthB()]]){
@@ -1113,18 +1133,28 @@ function replacePage(){
   if(read.isConnected){bar.value=Math.round(sub/length()*1000);read.textContent=tc(sub)}
  }
  function pause(){playing=false;revision++;a.pause();b?.pause();$('[data-fx=pair]').textContent='▶　播放对照'}
- const loop=(stamp)=>{if(!a.isConnected||!playing||stamp!==revision)return;tick(last+(performance.now()-start)/1000);if(sub>=length()-.02){pause();return}requestAnimationFrame(()=>loop(stamp))};
+ const loop=stamp=>{
+  if(!a.isConnected||!playing||stamp!==revision)return;
+  const second=channel==='B'&&sub<lengthB()-.04||sub>=lengthA()-.04;
+  const lead=second?b:a;
+  if(lead?.readyState>=2&&!lead.seeking){
+   const time=lead.ended?(second?lengthB():lengthA()):lead.currentTime-(second?baseB:baseA);
+   tick(Math.max(sub,time));
+   if(sub>=length()-.04){pause();return}
+  }
+  requestAnimationFrame(()=>loop(stamp))
+ };
  function toggle(continueAt=false){
   if(playing)return pause();
   if(sub>=length()-.08||(!continueAt&&sub===hit))sub=0;const stamp=++revision;
-  last=sub;start=performance.now();playing=true;$('[data-fx=pair]').textContent='Ⅱ　暂停对照';tick(sub,true);requestAnimationFrame(()=>loop(stamp))
+  playing=true;$('[data-fx=pair]').textContent='Ⅱ　暂停对照';tick(sub,true);for(const v of [a,b])if(v&&!v.readyState)v.play().catch(()=>{});requestAnimationFrame(()=>loop(stamp))
  }
  bar.oninput=()=>{pause();tick(bar.value*length()/1000,true)};
  for(const [v,side] of [[a,'A'],[b,'B']]){
   if(!v)continue;
   v.onloadedmetadata=()=>{if(!v.isConnected)return;$('#len'+side).textContent=(side==='A'?lengthA():lengthB()).toFixed(2)+' 秒';tick(playing?sub:hit,true)}
  }
- demo={toggle,pause,reset:()=>{pause();tick(0,true)}};
+ demo={toggle,pause,mixPair,reset:()=>{pause();tick(0,true)}};
 }
 function download(name,text){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
@@ -1141,10 +1171,7 @@ function handle(e){
   loadFilm(nm).then(()=>{if(el.isConnected)el.src=asset(nm)}).catch(()=>{el.replaceWith('未能加载对照，请重试。')})
  }
  if(act==='revisit'){dlg.close();open({open:'watch',film:film.k,at:film.rebegin,pane:'shot'})}
- if(act==='soundA'||act==='soundB'){
-  $('#old6').muted=act!=='soundA';$('#new6').muted=act!=='soundB';
-  for(const x of ['soundA','soundB'])$('[data-fx='+x+']').setAttribute('aria-pressed',String(act===x));
- }
+ if(['soundA','soundB','pairMute'].includes(act))demo.mixPair(act);
  if(act==='seek')jump(n);
  if(act==='previous'||act==='next'){const r=film.all[shot.num+(act==='previous'?-2:0)];if(r)jump(r.t)}
  if(act==='seg'){jump(film.parts[n].start);root.scrollTop=0}

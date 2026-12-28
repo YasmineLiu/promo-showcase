@@ -441,6 +441,39 @@ button:hover>.mini img{transform:scale(1.028)}
 #studio .soundChoice{line-height:1.7;font-size:14px}
 #studio .soundChoice[aria-pressed=true]{color:var(--link);text-decoration:underline;text-underline-offset:5px}
 #studio .soundChoice:hover{color:var(--link)}
+.compareGuide{display:grid;grid-template-columns:1fr 1fr;gap:4.4%;padding:0 0 18px}
+.compareGuide h2{font-size:17px;line-height:1.5;font-weight:620}
+.compareGuide p{color:var(--muted);line-height:1.75;font-size:14px;margin-top:5px;text-wrap:pretty}
+.movieNav.compareNav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0 10px;border-top:1px solid var(--border)}
+.compareNav button{padding:12px 0 11px;line-height:1.45;font-size:15px;color:var(--foreground)}
+.compareNav button span{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:3px}
+.compareNav button:is([aria-pressed=true],:hover) span{color:var(--tab)}
+.compareNav button[aria-pressed=true]{background:linear-gradient(transparent, color-mix(in srgb,var(--tab) 5%,transparent))}
+#studio .compareTitle{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+#studio .compareTitle .stepBar{padding:0;gap:16px;border:0}
+#studio .compareTitle .stepBar span{display:block}
+#studio .compareTitle .stepBar button{margin:0}
+#studio .compareTitle .stepBar .go{font-size:13px}
+#studio .compareTitle + p{margin:6px 0 0;color:var(--muted);font-size:15px;line-height:1.65}
+.swapHead:has(.compareTitle){display:block;margin:18px 0 14px}
+@media(max-width:980px){
+ .movieNav.compareNav{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .compareNav button{font-size:14px;padding:8px 0}
+ .compareNav button span{font-size:12px}
+}
+@media(max-width:700px){
+ .compareGuide{display:block;padding:2px 0 12px}
+ .compareGuide h2,.compareGuide p{display:inline;font-size:13px;line-height:1.65}
+ .compareGuide h2{margin-right:7px}
+ .compareGuide section+section{margin-top:7px}
+ .movieNav.compareNav{gap:0 4px}
+ .compareNav button{font-size:clamp(11px,3.3vw,14px)}
+ .compareNav button span{font-size:11px;margin-top:1px}
+ #studio .compareTitle .stepBar{justify-content:space-between;width:100%;gap:6px}
+ #studio .compareTitle .stepBar .go{font-size:12px}
+ #studio .compareTitle + p{font-size:14px}
+ .swapHead:has(.compareTitle){margin:14px 0 10px}
+}
 @media(max-width:560px){#studio .sound6{margin-left:auto;gap:10px}#studio .dual input{min-width:90px}#studio .dual{row-gap:10px}}
 </style></head>
 <body>
@@ -985,6 +1018,18 @@ function navigate(where,k,time,extra={}){
  if(time!=null)tmp.dataset.at=time;Object.assign(tmp.dataset,extra);root.append(tmp);tmp.click();tmp.remove()
 }
 async function loadFilm(n){return asset(n)}
+function comparisonGuide(){
+ const examples=[
+  ['n','改分镜'],['d','改构图'],['c','换角色参照'],['a','换道具'],
+  ['b','重剪片段'],['i','调整亮度'],['f','修正声音'],['g','补画面和声音']
+ ];
+ return `<h1 class="sr-only">修改对照</h1>
+ <div class="compareGuide">
+  <section><h2>制作时能改什么？</h2><p>单个镜头可以按原稿重拍，也可以改构图和动作后再拍。换造型或道具时，可以更新参照图，重拍并替换整段。后期还可重剪、调光或修音。</p></section>
+  <section><h2>这里能对照什么？</h2><p>八部短片都能同步预览修改前后的画面，拖动进度条看细节。《看人》还能对照两版分镜，《雪夜暗号》和《最后一次吓你》可以切换两版声音。</p></section>
+ </div>
+ <nav class="movieNav compareNav" aria-label="按修改类型选择案例">${examples.map(([key,label])=>link('swap',key,by(key).title+'<span>'+label+'</span>',`aria-pressed="${film.k===key}"`,'')).join('')}</nav>`
+}
 async function open(opts){
  let k=by(opts.film)?.k||film?.k||(opts.open==='swap'?'n':'b');
  const prev=mode,was=film;
@@ -996,8 +1041,9 @@ async function open(opts){
   position=where??(changed?0:position);
   if(opts.pane&&Object.hasOwn(tabs,opts.pane))pane=opts.pane;
  }else{ix=film.example;position=active().start;sub=0}
- root.innerHTML=`<div class="wrap filmDesk"><div class="filmHead"><div><h1>${film.title}</h1><span>${film.type}　/　${duration(film)}</span></div>
- <div class="movieNav" aria-label="选择案例">${lineup.map(f=>link(mode,f.k,f.title,`aria-pressed="${film===f}"`,'')).join('')}</div></div><div id="studioBody"></div></div>`;
+ const heading=mode==='swap'?comparisonGuide():`<div class="filmHead"><div><h1>${film.title}</h1><span>${film.type}　/　${duration(film)}</span></div>
+ <div class="movieNav" aria-label="选择案例">${lineup.map(f=>link(mode,f.k,f.title,`aria-pressed="${film===f}"`,'')).join('')}</div></div>`;
+ root.innerHTML=`<div class="wrap filmDesk">${heading}<div id="studioBody"></div></div>`;
  if(mode==='watch')watch(position,opts.play==='1');else replacePage();
  root.scrollTop=0;
 }
@@ -1095,8 +1141,8 @@ function replacePage(){
  sub=0;
  const f=film,p=active(),[title,problem,reason,why,what]=stories[f.k],featured=true;
  $('#studioBody').innerHTML=`<section class="swap6">
- <div class="stepBar"><span>第 ${pad(ix+1)} 段　·　第 ${trackName(p)} 镜　·　${clock(p.start)} – ${clock(p.end)}</span>${link('watch',f.k,'查看对应分镜 ↗',`data-at="${p.start}"`)}</div>
- <div class="swapHead"><div><h2>${title}</h2><p>${problem}</p></div></div>
+ <div class="swapHead"><div class="compareTitle"><h2>${title}</h2>
+ <div class="stepBar"><span>第 ${pad(ix+1)} 段　·　第 ${trackName(p)} 镜　·　${clock(p.start)} – ${clock(p.end)}</span>${link('watch',f.k,'查看对应分镜 ↗',`data-at="${p.start}"`)}</div></div><p>${problem}</p></div>
  <div class="pair6">${['old','new'].map((side,i)=>`<section><div class="cap6"><b>${i?'B　修改后 · '+f.method:'A　修改前'}</b><span id="len${i?'B':'A'}"></span></div><video id="${side}6" preload="auto" ${i?'':'muted'} playsinline src="${asset(f.k+(i?'':'-before')+'.mp4')}" poster="${asset(f.k+side+'.jpg')}"></video></section>`).join('')}</div>
  <div class="transport6 dual">${bt('pair','▶　播放对照','primary6')}<input id="pairBar" type="range" aria-label="对照进度" min="0" max="1000" step="1" value="0"><span id="readPair" class="mono">00:00.00</span>${bt('reset','从头看','go')}<span class="sound6" role="group" aria-label="对照声音">${featured&&'fg'.includes(f.k)?bt('soundA','听 A','soundChoice','aria-pressed="false"')+bt('soundB','听 B','soundChoice','aria-pressed="true"'):`<span>${featured?'B 版原声':'成片原声'}</span>`}${bt('pairMute','静音','soundChoice','aria-pressed="false"')}</span></div>
  <div class="review6"><h3>${reason}</h3><div><p>${why}</p><p class="keep">${what}</p></div></div>

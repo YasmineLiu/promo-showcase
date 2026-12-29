@@ -166,7 +166,8 @@ button:hover>.mini img{transform:scale(1.028)}
 .readout .scriptPair article{min-width:0;border-top:1px solid var(--border);padding-top:16px}
 .readout .scriptMeta{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--muted)}
 .readout .scriptMeta b{font-size:17px;color:var(--heading)}
-.readout .appealNotes .scriptMeta b{color:var(--link)}
+.readout .appealNotes article:first-child .scriptMeta b{color:var(--muted)}
+.readout .appealNotes article:last-child .scriptMeta b,.readout .appealNotes strong{color:var(--link)}
 .readout .scriptPair h3{font-size:clamp(20px,1.8vw,24px);margin:16px 0 9px;line-height:1.4}
 .readout .scriptPair p{font-size:16px;line-height:1.86}
 .readout .scriptPair blockquote{color:var(--link);font-family:Songti SC,STSong,serif;font-weight:600;font-size:clamp(18px,1.5vw,21px);line-height:1.65;margin:16px 0}
@@ -412,7 +413,10 @@ button:hover>.mini img{transform:scale(1.028)}
 .readout .appealTable td{font-variant-numeric:tabular-nums}
 .readout .appealTable tbody tr:nth-child(-n+2) td:first-of-type{color:var(--link);font-weight:650}
 .readout .appealNotes .scriptPair{margin:20px 0 0}
-.readout .appealNotes .scriptPair p{color:var(--text,inherit)}
+.readout .appealNotes .scriptPair p{color:inherit;line-height:1.8;margin:6px 0 0}
+.readout .appealNotes .scriptMeta{flex-wrap:wrap;gap:4px 10px}
+.readout .appealNotes h3{margin-top:10px;font-size:clamp(18px,1.7vw,22px)}
+.readout .appealNotes .annotation{margin-top:20px}
 @media(max-width:740px){
  .readout .evalJump button{font-size:14px;padding:0 11px}
  .paper .appealTable tbody tr{grid-template-columns:repeat(3,1fr)}
@@ -539,30 +543,29 @@ button:hover>.mini img{transform:scale(1.028)}
   </section>
   <section class="chapter" id="appealReview" tabindex="-1">
    <div class="hdr"><h2>剧本吸引力 · 哪个故事让人想看下去？</h2></div>
-   <p class="deck">从 60 道题里选出全部 30 道开放题。三位模型评委分别阅读同题的三篇匿名剧本，把最想看完的故事排在前面。下表只展示 Promo 和 Base 的比较结果。</p>
+   <p class="deck">30 道开放题 · 每题 3 篇匿名剧本 · 3 位模型评委</p>
    <table class="matrix appealTable" aria-label="30 道开放题中，模型评委对 Promo 和 Base 的偏好">
     <thead><tr><th>同题对照</th><th>胜</th><th>平</th><th>负</th></tr></thead>
     <tbody>
      <tr><th scope="row">Promo 对 Base</th><td data-label="胜">17</td><td data-label="平">4</td><td data-label="负">9</td></tr>
     </tbody>
    </table>
-   <div class="annotation">在 30 道题中，Promo 赢了 17 道，Base 赢了 9 道，另有 4 道未分胜负。换一批题后，这个优势能否保持还不确定。</div>
-   <details class="appealNotes" open><summary>三位评委一致首选的故事，靠什么吸引人？</summary>
+   <details class="appealNotes" open>
+    <summary>同题对照　到了“带女儿上班日”，偏偏你的工作最不适合带女儿去。</summary>
     <div class="scriptPair">
-     <article><div class="scriptMeta"><b>妈妈在楼外面上班</b><span>3 票首选 Promo</span></div>
-      <h3>隔着一扇窗，母女怎么一起上班？</h3>
-      <p>学校组织“带女儿上班日”，可妈妈的工作是吊在高楼外擦玻璃。她蘸水写下“苗苗”，女儿在窗里一笔一笔地描。刚描完，妈妈一刮，名字没了。</p>
-      <p>下班后，母女牵着手走过大厦。白天隔开两人的那面玻璃，终于把她们映在了一起。</p>
-      <blockquote>“妈妈！玻璃里有我们！”<br>“那可不。妈擦的。”</blockquote></article>
-     <article><div class="scriptMeta"><b>伴郎的祝词</b><span>3 票首选 Promo</span></div>
-      <h3>水就在桌上，他为什么还要去买？</h3>
-      <p>伴郎陈屿爱着新娘。当年，他介绍两人认识，叫好友替他扶着姑娘脚下的凳子，自己“去买水”。出门时，他却拎走了桌上那瓶没开封的水。</p>
-      <p>婚礼上，他举杯祝新人“把往后每一天，都过成今天”。等到独自站在门外，他系好领结，轻轻重复了最后几个字。</p>
-      <blockquote>“都过成今天。”</blockquote></article>
+     <article><div class="scriptMeta"><b>Base　/　遗容化妆师</b></div>
+      <h3>他一眼认出了妻子年轻时的眉毛</h3>
+      <p>小满的爸爸给一位去世的老人化妆。老人的丈夫一眼就认了出来。“她眉毛……是她年轻时候的样子。”</p>
+      <p>小满在门外听哭了。晚上，她把这件事写进日记。周一，她又上台讲爸爸的工作。</p></article>
+     <article><div class="scriptMeta"><b>Promo　/　高楼外墙清洁工</b><span>3 票首选</span></div>
+      <h3>女儿拍着窗喊妈妈，妈妈听得见吗？</h3>
+      <p>妈妈在窗外用皂水写名字，女儿在窗里描。两人听不清对方，便比着口型，隔窗把手掌贴在一起。</p>
+      <p>一阵风把妈妈荡离玻璃。女儿扑上去拍窗。妈妈稳住后，<strong>先朝女儿竖起大拇指，才收绳上去。</strong></p></article>
     </div>
+    <div class="annotation">隔窗比手势，起初是母女俩的游戏，起风后成了报平安的办法。</div>
    </details>
    <details><summary>胜、平、负是怎么算的？</summary>
-    <p>三位模型评委均使用 GPT-6.3 Astra，各自阅读 90 篇匿名剧本，允许并列。表中只比较 Promo 和 Base 的相对名次。每道题至少有两位评委把同一方排在另一方前面，才算该方胜出。其余情况记平。</p>
+    <p>三位评委均使用 GPT-6.3 Astra，允许并列。每题含 Base 和新旧两版 Promo，表中只比较新版 Promo 和 Base。每道题至少有两位评委把同一方排在另一方前面，才算该方胜出。其余情况记平。</p>
     <p>胜场减去负场，再除以总题数，得到 Promo 的净胜率 26.7%。按题重复抽样 10,000 次，净胜率的 95% 区间为 −6.7% 至 +56.7%，包含零。这批题也用于改进编剧流程。结果反映模型评委对剧本的偏好，不能用来预测真实观众的完播率。</p>
    </details>
   </section>

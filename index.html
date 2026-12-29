@@ -475,7 +475,9 @@ button:hover>.mini img{transform:scale(1.028)}
  .swapHead:has(.compareTitle){margin:14px 0 10px}
 }
 @media(max-width:560px){#studio .sound6{margin-left:auto;gap:10px}#studio .dual input{min-width:90px}#studio .dual{row-gap:10px}}
-</style></head>
+</style>
+<link rel="stylesheet" href="./control.css">
+</head>
 <body>
 <div class="app">
 <header class="bar">
@@ -484,6 +486,7 @@ button:hover>.mini img{transform:scale(1.028)}
 <nav aria-label="页面" class="menu">
 <button data-open="intro" aria-pressed="true">产品介绍</button>
 <button data-open="arch" aria-pressed="false">创作架构</button>
+<button data-open="control" aria-pressed="false">可控生成</button>
 <button data-open="watch" aria-pressed="false">案例放映</button>
 <button data-open="swap" aria-pressed="false">修改对照</button>
 
@@ -510,13 +513,14 @@ button:hover>.mini img{transform:scale(1.028)}
   <div class="wrap">
     <section class="brief" aria-label="产品能力">
       <button data-open="arch" data-section="process"><b>自主创作 <span>↗</span></b>跟着《补补》看短剧的六个制作环节</button>
-      <button data-open="swap" data-film="n"><b>修改对照 <span>↗</span></b>看看只重拍一个镜头，怎样接回原片</button>
+      <button data-open="control" data-step="plan"><b>可控生成 <span>↗</span></b>试着给一场戏多留 7 秒，看全片怎么调</button>
       <button data-open="eval"><b>内容质量 <span>↗</span></b>看剧本吸引力与导演分镜评估</button>
     </section>
     <section class="chapter" id="filmIndex"><div class="hdr"><h2>案例放映</h2><p>8 部作品　·　29 分 43 秒　·　87 个视频段</p></div><div id="sixTiles"></div><p class="caption">选择作品查看成片、分镜与参照。每部都提供修改前后对照，说明为什么要重拍、重剪或修音。</p></section>
     <footer class="bottom"><span>Promo　·　故事短片创作系统</span><button class="go" data-open="eval">查看编剧与导演评估 →</button></footer>
   </div>
 </main>
+<main class="paper" id="control" hidden aria-label="可控生成"></main>
 <section class="paper" id="eval" hidden aria-label="内容评估">
  <div class="wrap readout">
   <div class="ed-head"><h1>内容评估</h1><p>剧本写得清楚吗？故事让人想看下去吗？导演能把关键的一刻拍出来吗？</p>
@@ -1493,7 +1497,9 @@ button:hover>.mini img{transform:scale(1.028)}
         const b=document.createElement('button');b.className='go studyJump';b.textContent=label+' ↓';b.onclick=()=>goToBlock(target);return b;
       };
       scale.append(jumpLink(timing,'看三镜时间轴'));
+      scale.insertAdjacentHTML('beforeend','<button class="studyJump" data-open="control" data-step="drift">试着调整各场时长 ↗</button>');
       q('#castStudy').append(jumpLink(trace,'追踪黄手的来历'));
+      q('#castStudy').insertAdjacentHTML('beforeend','<button class="studyJump" data-open="control" data-step="split">试加第 11 张参照图 ↗</button>');
       const directLinks=document.createElement('div');
       directLinks.className='jumpBar';
       directLinks.append(jumpLink(director,'时长与分工'),jumpLink(timing,'镜头时间轴'),jumpLink(trace,'黄手臂怎么接戏'));
@@ -1831,14 +1837,16 @@ function handle(e){
 }
 root.addEventListener('click',handle);dlg.addEventListener('click',handle);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='swap'&&demo&&$('#old6'))demo.pause();$$('video',root).forEach(v=>v.pause());$$('video',dlg).forEach(v=>v.pause())}});
-return {open,stop}
+return {open,stop,filmByKey:by}
 })();
 function promoLink(){
  const args=(location.hash.slice(1)||'intro').split('/'),[which,k,token,pane]=args;
+
  if(['intro','eval' ].includes(which)){document.querySelector('.menu [data-open="'+which+'"]').click();return}
- if(!['watch','swap','edit','arch'].includes(which))return;
+ if(!['watch','swap','edit','arch','control'].includes(which))return;
  const goto=document.createElement('button');goto.hidden=true;
- if(which==='arch'){goto.dataset.open='arch';goto.dataset.section=k||'now';if(k==='process'&&/^[1-6]$/.test(token)){
+ if(which==='control'){goto.dataset.open='control';goto.dataset.step=k||'plan'}
+ else if(which==='arch'){goto.dataset.open='arch';goto.dataset.section=k||'now';if(k==='process'&&/^[1-6]$/.test(token)){
  requestAnimationFrame(()=>{
   const block=document.querySelector(({time:'#shotTiming',trace:'#armTrace',roles:'#at-study .assignments'})[pane]||'#noStudyBlock');
   if(block) block.dispatchEvent(new Event('showstudy'));else document.querySelector('[data-stage="'+(+token-1)+'"]')?.click()
@@ -1859,6 +1867,7 @@ window.addEventListener('DOMContentLoaded',promoLink);
 window.addEventListener('hashchange',promoLink)
 
 </script>
+<script src="./control.js"></script>
 <script>
 (()=>{
  const $=id=>document.getElementById(id),vis=$('explore'),nav=$('at-nav'),content=$('promo-product-atlas');
@@ -1866,7 +1875,7 @@ window.addEventListener('hashchange',promoLink)
  function view(params){
   const id=params.open;
   if(id!=='arch')content.querySelectorAll('video').forEach(v=>v.pause());
-  if(!['intro','eval','arch','watch','swap' ].includes(id))return;
+  if(!['intro','eval','arch','watch','swap','control'].includes(id))return;
   const work=id==='watch'||id==='swap';
   Studio.stop();$('studio').hidden=!work;
   if(active==='arch')lastPos=vis.scrollTop;
@@ -1874,9 +1883,19 @@ window.addEventListener('hashchange',promoLink)
   for(const b of document.querySelectorAll('.menu button'))b.setAttribute('aria-pressed',String(b.dataset.open===id));
   vis.hidden=id!=='arch';$('intro').hidden=id!=='intro';$('eval').hidden=id!=='eval';
 
-  if(work){Studio.open({...params});if(content.dataset.current==='process'&&params.film==='c'){
- const back=$('studio').querySelector('.end6 [data-open="arch"]');if(back){delete back.dataset.section;back.textContent='返回自主创作 ↗'}
-}return;}
+  $('control').hidden=id!=='control';
+  if(id==='control'){Control.open(params.step);return}
+  if(work){
+   Studio.open({...params});
+   if(params.from==='control'){
+    const back=$('studio').querySelector('.end6 [data-open="arch"]');
+    if(back){back.dataset.open='control';delete back.dataset.section;back.textContent='← 返回可控生成'}
+    else $('studio').querySelector('.filmDesk')?.insertAdjacentHTML('afterbegin','<button class="go" data-open="control">← 返回可控生成</button>');
+   }else if(content.dataset.current==='process'&&params.film==='c'){
+    const back=$('studio').querySelector('.end6 [data-open="arch"]');if(back){delete back.dataset.section;back.textContent='返回自主创作 ↗'}
+   }
+   return;
+  }
   if(id==='intro'||id==='eval'){if(params.reset||id==='eval')$(id).scrollTo({top:0,behavior:'instant'});return}
   if(id==='arch'){
    if(params.section&&Array.from(nav.options).some(o=>o.value===params.section)){

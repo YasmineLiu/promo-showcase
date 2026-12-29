@@ -1,0 +1,150 @@
+/* Preserve the portfolio's type, color tokens and section navigation. */
+#at-study .studyJump + .studyJump{margin-left:20px}
+#control{font-size:15px;line-height:1.75;font-variant-numeric:tabular-nums}
+#control .tc-wrap{padding-top:clamp(26px,2.85vw,44px)}
+#control .tc-head h1{font-size:clamp(32px,3vw,47px);text-wrap:balance}
+#control .tc-head p{margin-top:10px;color:var(--muted);font-size:16px}
+#control .tc-nav{display:flex;gap:clamp(28px,3.8vw,62px);border-bottom:1px solid var(--border);margin-top:18px}
+#control .tc-nav button{position:relative;color:var(--muted);font-size:16px;min-height:52px;font-weight:560}
+#control .tc-nav button[aria-pressed=true],#control button:hover{color:var(--link)}
+#control .tc-nav button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -1px;background:var(--tab);height:3px}
+#control .tc-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(257px,26%);gap:clamp(28px,4vw,64px);padding:32px 0 44px}
+#control .tc-main{min-width:0}
+#control h2{font-size:clamp(23px,1.9vw,30px);text-wrap:balance}
+#control h3{font-size:18px;font-weight:650;line-height:1.45;color:var(--heading)}
+#control .tc-title,#control .tc-line{display:flex;align-items:baseline;justify-content:space-between;gap:6px 15px;flex-wrap:wrap}
+#control .tc-title .go{font-size:13px;white-space:nowrap}
+#control .tc-title+p{margin-top:12px}
+#control .tc-side{border-left:1px solid var(--border);padding-left:clamp(20px,2.4vw,36px);font-size:14px}
+#control .tc-side :is(h3+p,p+p){margin-top:8px}
+#control .tc-side p+h3,#control .tc-side button+h3,#control #tc-proof{margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+#control .tc-roles{margin:16px 0 0}
+#control .tc-roles>div{display:grid;grid-template-columns:3.5em auto;gap:6px}
+#control .tc-roles>div+div{margin-top:14px}
+#control .tc-roles dt,#control #tc-result strong{color:var(--link);font-weight:620}
+#control .tc-roles dd,#control figure{margin:0}
+#control .tc-muted,#control figcaption{font-size:13px;color:var(--muted)}
+#control .tc-roles+.tc-muted{margin-top:12px}
+#control .tc-links{display:flex;gap:0 14px;flex-wrap:wrap;margin-top:7px}
+#control .tc-links :is(button,a){color:var(--link);font-size:13px;line-height:1.65;font-weight:580;text-underline-offset:4px}
+#control .tc-controls{display:flex;align-items:center;gap:24px;margin:22px 0 26px}
+#control .tc-read{white-space:nowrap;min-width:155px}
+#control .tc-read b{display:inline-block;font:610 30px/1.1 var(--fig);color:var(--link);padding:0 3px;font-variant-numeric:tabular-nums}
+#control input{accent-color:var(--tab);cursor:pointer;margin:0;min-width:0}
+#control input[type=range]{height:38px;flex:1}
+#control .tc-modes{display:inline-flex;flex-shrink:0;gap:0;border:1px solid #c7c5ba;border-radius:4px}
+#control .tc-modes button{padding:5px 17px;font-size:14px;min-height:36px}
+#control .tc-modes button+button{border-left:1px solid #c7c5ba}
+#control .tc-modes button[aria-pressed=true]{background:var(--heading);color:var(--background)}
+#control .tc-line{font-size:14px;color:var(--muted)}
+#control .tc-line strong{color:var(--link);font-weight:630;font-size:16px}
+#control .tc-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:10px 0}
+#control .tc-strip button{text-align:left;min-width:0;padding-bottom:10px;position:relative;border-bottom:2px solid var(--border)}
+#control .tc-strip img{display:block;width:100%;aspect-ratio:1.56;object-fit:cover;border-radius:3px}
+#control .tc-strip button[aria-pressed=true]{color:var(--link);border-color:currentColor}
+#control .tc-strip span{display:flex;justify-content:space-between;align-items:baseline;gap:2px;flex-wrap:wrap;margin:9px 5px 0 1px;font-size:14px;font-weight:610}
+#control .tc-strip small{font-size:12.5px;color:var(--muted)}
+#control .tc-strip b{font:600 14px/1.4 var(--fig)}
+#control .tc-strip.tc-short{display:block}
+#control .tc-short button{display:grid;width:100%;grid-template-columns:min(49%,270px) auto;column-gap:23px;align-items:end}
+#control .tc-short img{grid-row:span 2;aspect-ratio:16/9}
+#control .tc-short span{font-size:18px;justify-content:start;gap:14px}
+#control .tc-short small{align-self:start}
+#control .tc-caption{font-size:13px;min-height:32px;align-items:center}
+#control .tc-quick{display:flex;gap:15px}
+#control .tc-quick button{min-height:32px}
+#control .tc-quick button[aria-pressed=true]{color:var(--link);font-weight:660;text-decoration:underline;text-underline-offset:4px}
+#control #tc-result,#control #tc-split-note{margin-top:19px}
+#control :is(#tc-result,#tc-split-note,.tc-model) p{margin-top:7px}
+#control :is(#tc-result,#tc-split-note,.tc-side,.tc-model) .go{margin-top:9px;font-weight:620}
+#control .tc-links .go{margin-top:0}
+#control .tc-refs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px 12px;margin:17px 0 12px}
+#control .tc-refs :is(figure,button){text-align:center;font-size:13px;min-width:0}
+#control .tc-refs img{width:100%;display:block;aspect-ratio:1.82;object-fit:contain;background:white;border-radius:3px;border:1px solid var(--border);margin-bottom:3px}
+#control .tc-refs button{color:var(--link);font-weight:610}
+#control .tc-refs button img{border:1px dashed var(--link);opacity:.65}
+#control .tc-refs button[aria-pressed=true] img{opacity:1;border:2px solid var(--link)}
+#control .tc-options{display:flex;align-items:center;flex-wrap:wrap;gap:0 24px;padding:7px 0;margin:0 0 14px;border-block:1px solid var(--border)}
+#control .tc-options label{font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:35px}
+#control .tc-options input{width:16px;height:16px}
+#control .tc-cut,#control #tc-batches{display:grid;position:relative;text-align:center;font-size:13px}
+#control .tc-cut{margin-top:10px;line-height:38px;background:var(--shade);border-radius:4px;padding-bottom:29px}
+#control .tc-cut div+div{border-left:2px solid var(--background)}
+#control .tc-cut.tc-divided div:nth-child(3){color:var(--link);background:var(--hover);border-color:var(--tab);margin-bottom:-29px}
+#control .tc-cut span{position:absolute;bottom:5px;line-height:23px;background:#346058;color:white;border-radius:2px;font-size:12px}
+#control #tc-batches{gap:3px;margin-top:5px;line-height:1.5}
+#control #tc-batches div{border-top:2px solid var(--heading);padding-top:7px;font-weight:620}
+#control #tc-batches div+div{color:var(--link);border-color:currentColor}
+#control #tc-batches small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+#control .tc-model{display:grid;grid-template-columns:minmax(164px,28%) auto;gap:15px;padding:21px 0}
+#control .tc-model+.tc-model{border-top:1px solid var(--border)}
+#control .tc-model h3{color:var(--link);font:610 17px/1.55 var(--fig)}
+#control .tc-model p{font-size:14px}
+#control .tc-pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+#control .tc-pics img{width:100%;aspect-ratio:16/9;display:block;object-fit:contain;background:white;border-radius:3px;margin-bottom:4px}
+#control .bottom{padding:18px 0 30px}
+@media(max-width:965px){
+  .menu{gap:clamp(10px,1.4vw,16px)}
+  #control .tc-body{grid-template-columns:1fr;gap:24px}
+  #control .tc-side{padding:20px 0 0;border-left:0;border-top:1px solid var(--border)}
+  #control .tc-roles>div+div{margin-top:8px}
+}
+@media(max-width:740px){
+  .bar .menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;width:100%}
+  .bar .menu button{font-size:clamp(11px,3.05vw,14px);letter-spacing:0}
+  #control{font-size:14px}
+  #control .tc-head h1{font-size:clamp(24px,6.6vw,31px);line-height:1.4}
+  #control .tc-head p{font-size:14px;margin-top:7px}
+  #control .tc-nav{gap:6px;justify-content:space-between;margin-top:9px}
+  #control .tc-nav button{min-height:43px;font-size:clamp(13px,3.5vw,15px)}
+  #control .tc-body{padding:21px 0 26px;grid-template-columns:minmax(0,1fr)}
+  #control h2{font-size:20px}
+  #control h3{font-size:16px}
+  #control .tc-title{gap:4px}
+  #control .tc-title .go{font-size:12px}
+  #control .tc-controls{margin:13px 0 6px;display:grid;grid-template-columns:auto 1fr;gap:3px}
+  #control .tc-read{min-width:0;font-size:13px}
+  #control .tc-read b{font-size:26px}
+  #control .tc-modes{justify-self:end}
+  #control .tc-modes button{font-size:13px;padding:3px clamp(9px,2.6vw,15px);min-height:33px}
+  #control input[type=range]{grid-column:1/-1;grid-row:2;width:100%}
+  #control .tc-line{font-size:12px;gap:3px}
+  #control .tc-line strong{font-size:14px}
+  #control .tc-strip{gap:4px;margin:7px 0}
+  #control .tc-strip img{aspect-ratio:1.08}
+  #control .tc-strip button{text-align:center;padding-bottom:7px}
+  #control .tc-strip span{display:block;margin:6px 0 0;font-size:clamp(11px,3vw,14px)}
+  #control .tc-strip b{display:block;font-size:13px}
+  #control .tc-strip small{font-size:10.5px}
+  #control .tc-short button{text-align:left;column-gap:14px}
+  #control .tc-short span{font-size:15px}
+  #control .tc-short img{aspect-ratio:16/9}
+  #control .tc-caption{font-size:12px}
+  #control .tc-quick{gap:9px}
+  #control #tc-result{margin-top:10px}
+  #control .tc-refs{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+  #control .tc-refs figcaption,#control .tc-refs span{font-size:11px}
+  #control .tc-options{gap:0 16px;padding:3px 0;margin-bottom:8px}
+  #control .tc-options label{font-size:13px}
+  #control .tc-cut{font-size:12px;line-height:32px}
+  #control .tc-cut b{font-weight:500;white-space:nowrap}
+  #control #tc-batches div{font-size:12px}
+  #control #tc-batches small{font-size:11px}
+  #control .tc-model{grid-template-columns:1fr;gap:6px;padding:18px 0}
+  #control .tc-pics figcaption{font-size:12px}
+  #control .bottom .go{font-size:13px}
+  #control .bottom{gap:0}
+}
+@media(max-width:360px){
+  #control .tc-strip:not(.tc-short) small{display:none}
+  #control .tc-title h2{font-size:18px}
+  #control .tc-cut b{display:block}
+  #control .tc-cut{line-height:20px;padding-top:4px}
+}
+@media(prefers-reduced-motion:reduce){#control{scroll-behavior:auto}}
+#control .tc-adjust{margin-right:22px}
+#control #tc-result strong{display:inline-block}
+#control .tc-roles dt{white-space:nowrap}
+@media(min-width:741px) and (max-width:880px){
+  .bar .brand small{display:none}
+}
